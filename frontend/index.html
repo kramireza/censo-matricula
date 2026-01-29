@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Censo de Matrícula</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+<!-- ===================================================== -->
+<!-- SVG ICONOS -->
+<!-- ===================================================== -->
+<svg style="display:none">
+  <symbol id="icon-user" viewBox="0 0 24 24">
+    <circle cx="12" cy="8" r="4"/>
+    <path d="M4 20c0-4 16-4 16 0"/>
+  </symbol>
+  <symbol id="icon-school" viewBox="0 0 24 24">
+    <path d="M12 3L2 9l10 6 10-6-10-6z"/>
+    <path d="M2 9v6l10 6 10-6V9"/>
+  </symbol>
+</svg>
+
+<!-- ===================================================== -->
+<!-- CONTENEDOR PRINCIPAL -->
+<!-- ===================================================== -->
+<main class="container" role="main">
+
+  <h1 id="titulo">Censo de Matrícula</h1>
+
+  <!-- Estado del censo -->
+  <div
+    id="badgeEstado"
+    class="badge"
+    aria-live="polite"
+    style="margin: 0 auto 10px auto; display: inline-block;"
+  >
+    Cargando estado…
+  </div>
+
+  <!-- Número de cuenta -->
+  <label for="cuenta">
+    <svg class="icon"><use href="#icon-user"/></svg>
+    Número de Cuenta <span aria-hidden="true">*</span>
+  </label>
+  <input
+    type="text"
+    id="cuenta"
+    placeholder="Ej: 20201234567"
+    autocomplete="off"
+    inputmode="numeric"
+  >
+
+  <!-- Campus -->
+  <label for="campus">
+    <svg class="icon"><use href="#icon-school"/></svg>
+    Campus <span aria-hidden="true">*</span>
+  </label>
+  <select id="campus">
+    <option value="">Seleccione</option>
+    <option value="VS">Valle de Sula</option>
+    <option value="CU">Ciudad Universitaria</option>
+    <option value="DANLI">Danlí</option>
+  </select>
+
+  <!-- Acción principal -->
+  <button id="btnCenso" disabled>
+    Realizar Censo
+  </button>
+
+  <!-- Mensajes -->
+  <div
+    id="mensaje"
+    class="mensaje"
+    role="alert"
+    aria-live="assertive"
+    style="display:none"
+  ></div>
+
+</main>
+
+<!-- ===================================================== -->
+<!-- SECCIÓN RESULTADOS EN VIVO -->
+<!-- ===================================================== -->
+<section class="container" style="margin-top: 30px">
+
+  <div class="formulario secondary">
+
+    <h3>📊 Resultados del Censo en Tiempo Real</h3>
+
+    <p style="font-size:14px; line-height:1.5; margin-bottom:16px">
+      Consulta el avance del censo de matrícula en vivo.
+      <br>
+      <strong>Los datos mostrados no son finales</strong> y
+      se actualizan automáticamente conforme ingresan nuevos registros.
+    </p>
+
+    <button
+      onclick="window.location.href='public.html'"
+      aria-label="Ver resultados del censo en tiempo real"
+    >
+      Ver resultados en vivo
+    </button>
+
+  </div>
+
+</section>
+
+<!-- ===================================================== -->
+<!-- FOOTER -->
+<!-- ===================================================== -->
+<footer class="app-footer">
+  <span>© AEIA-VS</span>
+  <span class="dot">•</span>
+  <span>KR31</span>
+  <span class="dot">•</span>
+  <span>Todos los derechos reservados</span>
+</footer>
+
+<!-- ===================================================== -->
+<!-- SCRIPTS -->
+<!-- ===================================================== -->
+<script src="js/index.js"></script>
+
+<!-- MODAL GLOBAL -->
+<div id="popupOverlay" class="popup-overlay">
+  <div class="popup">
+    <h3 id="popupTitle">Mensaje</h3>
+    <p id="popupMessage"></p>
+
+    <div class="popup-actions">
+      <button id="popupCancel" class="btn-secondary">Cancelar</button>
+      <button id="popupOk">Aceptar</button>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>

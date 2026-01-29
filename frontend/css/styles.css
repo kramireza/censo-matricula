@@ -1,0 +1,1145 @@
+/* ===================================================== */
+/* RESET */
+/* ===================================================== */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* ===================================================== */
+/* BASE */
+/* ===================================================== */
+body {
+  font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
+  background: #f4f6f8;
+  color: #333;
+  transition: background 0.3s ease, color 0.3s ease;
+}
+
+/* ===================================================== */
+/* CONTENEDOR */
+/* ===================================================== */
+.container {
+  max-width: 550px;
+  margin: 60px auto;
+  background: #ffffff;
+  padding: 32px;
+  border-radius: 16px;
+  box-shadow:
+    0 4px 12px rgba(0,0,0,0.06),
+    0 14px 34px rgba(0,0,0,0.10);
+  animation: fadeUp 0.4s ease;
+}
+
+/* Separación vertical natural */
+.container > * + * {
+  margin-top: 18px;
+}
+
+/* ===================================================== */
+/* TÍTULOS – JERARQUÍA */
+/* ===================================================== */
+h1 {
+  text-align: center;
+  font-size: 28px;
+  color: #0a2a66;
+  margin-bottom: 10px;
+}
+
+h2 {
+  text-align: center;
+  font-size: 22px;
+  color: #0a2a66;
+  margin-bottom: 8px;
+}
+
+h3 {
+  text-align: center;
+  font-size: 18px;
+  color: #0a2a66;
+  margin-bottom: 6px;
+  opacity: 0.9;
+}
+
+h4 {
+  margin-top: 15px;
+  color: #1e4db7;
+}
+
+/* ===================================================== */
+/* ICONOS */
+/* ===================================================== */
+.icon {
+  width: 18px;
+  height: 18px;
+  fill: #0a2a66;
+  vertical-align: middle;
+  margin-right: 6px;
+}
+
+/* ===================================================== */
+/* LABELS */
+/* ===================================================== */
+label {
+  font-weight: 600;
+  margin-top: 14px;
+  display: block;
+}
+
+/* ===================================================== */
+/* INPUTS */
+/* ===================================================== */
+input, select {
+  width: 100%;
+  padding: 11px 12px;
+  margin-top: 6px;
+  margin-bottom: 14px;
+  border-radius: 10px;
+  border: 1px solid #ccc;
+  font-size: 15px;
+  background: #fff;
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease,
+    background 0.2s ease;
+}
+
+input:focus,
+select:focus {
+  outline: none;
+  border-color: #1e4db7;
+  background: #fdfefe;
+  box-shadow: 0 0 0 3px rgba(30,77,183,0.15);
+}
+
+/* Campo válido */
+input:valid,
+select:valid {
+  border-color: #1e8449;
+}
+
+/* ===================================================== */
+/* BOTONES */
+/* ===================================================== */
+button {
+  width: 100%;
+  padding: 13px;
+  border-radius: 10px;
+  border: none;
+  background: #0a2a66;
+  color: white;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  margin-top: 10px;
+  transition:
+    background 0.2s ease,
+    transform 0.12s ease,
+    box-shadow 0.12s ease;
+}
+
+button:hover {
+  background: #1e4db7;
+  transform: translateY(-1px);
+  box-shadow: 0 8px 18px rgba(0,0,0,0.14);
+}
+
+button:active {
+  transform: scale(0.97);
+  box-shadow: 0 4px 10px rgba(0,0,0,0.18);
+}
+
+button:disabled {
+  background: #999;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+/* Loading */
+button.loading {
+  background: #999 !important;
+  cursor: wait;
+  position: relative;
+}
+
+button.loading::after {
+  content: ' ⏳';
+}
+
+/* ===================================================== */
+/* BADGES */
+/* ===================================================== */
+.badge {
+  display: inline-block;
+  padding: 6px 18px;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.badge.abierto {
+  background: #e8f6ef;
+  color: #1e8449;
+}
+
+.badge.cerrado {
+  background: #fdecea;
+  color: #c0392b;
+}
+
+.censo-estado {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+}
+
+/* ===================================================== */
+/* MENSAJES */
+/* ===================================================== */
+.mensaje {
+  margin-top: 15px;
+  padding: 13px;
+  border-radius: 10px;
+  font-weight: 600;
+  animation: mensajeIn 0.25s ease;
+}
+
+.mensaje.exito {
+  background: #e8f6ef;
+  color: #1e8449;
+}
+
+.mensaje.error {
+  background: #fdecea;
+  color: #c0392b;
+}
+
+.mensaje.info {
+  background: #eef2ff;
+  color: #1e4db7;
+}
+
+/* ===================================================== */
+/* FORMULARIOS / SECCIONES */
+/* ===================================================== */
+.formulario {
+  border: 1px solid #e0e0e0;
+  padding: 18px;
+  margin-bottom: 15px;
+  border-radius: 14px;
+  background: #fafafa;
+  animation: fadeUp 0.3s ease;
+}
+
+.formulario::before {
+  display: block;
+  font-size: 12px;
+  font-weight: 700;
+  color: #1e4db7;
+  margin-bottom: 8px;
+}
+
+
+/* Variante secundaria */
+.formulario.secondary {
+  background: #f8f9fc;
+  border-style: dashed;
+}
+
+/* ===================================================== */
+/* TABLAS */
+/* ===================================================== */
+.tabla {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 20px;
+}
+
+.tabla th {
+  background: #0a2a66;
+  color: white;
+  padding: 10px;
+  text-align: left;
+}
+
+.tabla td {
+  padding: 10px;
+  border-bottom: 1px solid #ddd;
+}
+
+.tabla tr:hover {
+  background: #f2f6ff;
+}
+
+/* ===================================================== */
+/* ADMIN DASHBOARD */
+/* ===================================================== */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 16px;
+  margin-top: 20px;
+}
+
+.card {
+  background: #ffffff;
+  padding: 22px;
+  border-radius: 14px;
+  box-shadow:
+    0 4px 10px rgba(0,0,0,0.06);
+  text-align: center;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card:hover {
+  transform: translateY(-3px);
+  box-shadow:
+    0 10px 22px rgba(0,0,0,0.15);
+}
+
+.card h4 {
+  margin-bottom: 8px;
+  color: #0a2a66;
+}
+
+.card p {
+  font-size: 28px;
+  font-weight: bold;
+  color: #1e4db7;
+}
+
+/* ===================================================== */
+/* ANIMACIONES */
+/* ===================================================== */
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes mensajeIn {
+  from {
+    opacity: 0;
+    transform: scaleY(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scaleY(1);
+  }
+}
+
+/* ===================================================== */
+/* ACCESIBILIDAD */
+/* ===================================================== */
+:focus-visible {
+  outline: 3px solid #1e4db7;
+  outline-offset: 2px;
+}
+
+/* ===================================================== */
+/* FOOTER INSTITUCIONAL */
+/* ===================================================== */
+.app-footer {
+  margin-top: 50px;
+  padding: 16px 10px;
+  text-align: center;
+  font-size: 13px;
+  color: #666;
+  border-top: 1px solid #e0e0e0;
+}
+
+.app-footer .dot {
+  margin: 0 6px;
+}
+
+/* ===================================================== */
+/* DARK MODE */
+/* ===================================================== */
+body.dark {
+  background: #121212;
+  color: #e0e0e0;
+}
+
+body.dark .container {
+  background: #1e1e1e;
+}
+
+body.dark input,
+body.dark select {
+  background: #2c2c2c;
+  color: white;
+  border-color: #555;
+}
+
+body.dark .tabla th {
+  background: #1e4db7;
+}
+
+body.dark .tabla tr:hover {
+  background: #2a2a2a;
+}
+
+body.dark .card {
+  background: #2c2c2c;
+}
+
+body.dark .app-footer {
+  color: #aaa;
+  border-top: 1px solid #333;
+}
+
+/* ===================== */
+/* PANTALLA PÚBLICA */
+/* ===================== */
+
+.big-number {
+  font-size: 48px;
+  font-weight: 800;
+  color: #1e4db7;
+  margin-top: 10px;
+}
+
+.public-list {
+  list-style: none;
+  padding: 0;
+  max-width: 400px;
+  margin: 0 auto;
+}
+
+.public-list li {
+  background: #f4f6ff;
+  margin-bottom: 10px;
+  padding: 12px 16px;
+  border-radius: 10px;
+  font-size: 18px;
+  font-weight: 600;
+  display: flex;
+  justify-content: space-between;
+  animation: fadeUp 0.25s ease;
+}
+
+body.dark .public-list li {
+  background: #2a2a2a;
+}
+
+/* ===================== */
+/* MONITOR – GRÁFICAS */
+/* ===================== */
+
+.chart-block {
+  margin-top: 35px;
+  padding: 20px;
+  border-radius: 14px;
+  background: #fafafa;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.06);
+  animation: fadeUp 0.3s ease;
+}
+
+.chart-block h3 {
+  margin-bottom: 15px;
+  text-align: center;
+}
+
+body.dark .chart-block {
+  background: #2c2c2c;
+}
+
+/* ===================== */
+/* BOTÓN SECUNDARIO HEADER */
+/* ===================== */
+.btn-secondary {
+  width: auto;
+  padding: 8px 16px;
+  font-size: 14px;
+  font-weight: 600;
+  border-radius: 8px;
+  background: #ffffff;
+  color: #0a2a66;
+  border: 1px solid #d6def0;
+}
+
+.btn-secondary:hover {
+  background: #eef2ff;
+}
+
+/* ===================== */
+/* CONTENEDOR AMPLIO */
+/* ===================== */
+.container-wide {
+  max-width: 1100px;
+}
+
+/* ===================== */
+/* CARDS MEJOR DISTRIBUIDAS */
+/* ===================== */
+.cards {
+  justify-items: stretch;
+}
+
+.card {
+  text-align: center;
+}
+
+/* ===================== */
+/* LISTA PÚBLICA MEJORADA */
+/* ===================== */
+.public-list {
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.public-list li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* ===================== */
+/* MONITOR – BLOQUES */
+/* ===================== */
+.chart-block {
+  margin-top: 30px;
+}
+
+/* ===================================================== */
+/* HEADER UNIFICADO */
+/* ===================================================== */
+.admin-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #0a2a66;
+  color: white;
+  padding: 14px 28px;
+  gap: 20px;
+}
+
+.admin-header strong {
+  font-size: 16px;
+}
+
+.admin-header small {
+  font-size: 13px;
+  opacity: 0.9;
+}
+
+.header-left,
+.header-center,
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.header-center {
+  flex: 1;
+  justify-content: center;
+}
+
+.header-right {
+  justify-content: flex-end;
+}
+
+/* Header público / monitor */
+header.admin-header.public {
+  background: #0a2a66;
+  color: white;
+}
+
+/* ===================== */
+/* DASHBOARD GRID LAYOUT */
+/* ===================== */
+
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  grid-template-areas:
+    "header header"
+    "card1 card2"
+    "card3 card5"
+    "card6 card4";
+  gap: 24px;
+  margin-top: 20px;
+}
+
+/* Header grande (fila superior) */
+.dashboard-header {
+  grid-area: header;
+}
+
+/* Posiciones */
+.dashboard-card-1 { grid-area: card1; }
+.dashboard-card-2 { grid-area: card2; }
+.dashboard-card-3 { grid-area: card3; }
+.dashboard-card-5 { grid-area: card5; }
+.dashboard-card-6 { grid-area: card6; }
+.dashboard-card-4 { grid-area: card4; }
+
+/* Responsive */
+@media (max-width: 768px) {
+  .dashboard-grid {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      "header"
+      "card1"
+      "card2"
+      "card3"
+      "card5"
+      "card6"
+      "card4";
+  }
+}
+
+/* ===================================================== */
+/* MODAL GLOBAL */
+/* ===================================================== */
+
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease;
+}
+
+.modal-overlay.active {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.modal {
+  background: #ffffff;
+  width: 90%;
+  max-width: 520px;
+  max-height: 80vh;
+  border-radius: 16px;
+  box-shadow:
+    0 20px 50px rgba(0,0,0,0.25);
+  display: flex;
+  flex-direction: column;
+  animation: modalIn 0.25s ease;
+}
+
+.modal-header {
+  padding: 16px 20px;
+  border-bottom: 1px solid #e0e0e0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.modal-header h3 {
+  margin: 0;
+  font-size: 18px;
+  color: #0a2a66;
+}
+
+.modal-close {
+  background: transparent;
+  border: none;
+  font-size: 20px;
+  cursor: pointer;
+  color: #555;
+  width: auto;
+}
+
+.modal-close:hover {
+  color: #c0392b;
+}
+
+.modal-body {
+  padding: 20px;
+  overflow-y: auto;
+}
+
+/* Animación */
+@keyframes modalIn {
+  from {
+    transform: translateY(20px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+/* DARK MODE */
+body.dark .modal {
+  background: #1e1e1e;
+}
+
+body.dark .modal-header {
+  border-bottom: 1px solid #333;
+}
+
+body.dark .modal-header h3 {
+  color: #fff;
+}
+
+/* ===================== */
+/* MODAL – TABLAS */
+/* ===================== */
+
+.modal-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 10px;
+  font-size: 14px;
+}
+
+.modal-table th {
+  background: #0a2a66;
+  color: #fff;
+  text-align: left;
+  padding: 8px 10px;
+  border-radius: 4px 4px 0 0;
+}
+
+.modal-table td {
+  padding: 8px 10px;
+  border-bottom: 1px solid #e0e0e0;
+}
+
+.modal-table tr.clickable {
+  cursor: pointer;
+}
+
+.modal-table tr.clickable:hover {
+  background: #f2f6ff;
+}
+
+.modal-table tr:last-child td {
+  border-bottom: none;
+}
+
+.modal-table tbody tr:hover {
+  background: #f2f6ff;
+}
+
+body.dark .modal-table tbody tr:hover {
+  background: #2a2a2a;
+}
+
+/* ===================== */
+/* MODAL – TENDENCIAS */
+/* ===================== */
+
+.modal-body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.modal-section {
+  width: 100%;
+  max-width: 420px;
+  background: #f9fbff;
+  border-radius: 12px;
+  padding: 14px 18px;
+  margin-bottom: 14px;
+  text-align: center;
+  animation: fadeUp 0.25s ease;
+}
+
+.modal-section strong {
+  display: block;
+  font-size: 16px;
+  color: #0a2a66;
+  margin-bottom: 8px;
+}
+
+.modal-sublist {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.modal-sublist li {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 6px;
+  font-size: 15px;
+  margin: 6px 0;
+  color: #333;
+}
+
+/* Nota aclaratoria */
+.modal-note {
+  max-width: 420px;
+  margin-top: 10px;
+  font-size: 13px;
+  text-align: center;
+  color: #555;
+  padding-top: 10px;
+  border-top: 1px solid #e0e0e0;
+}
+
+/* DARK MODE */
+body.dark .modal-section {
+  background: #2a2a2a;
+}
+
+body.dark .modal-note {
+  color: #aaa;
+  border-top: 1px solid #444;
+}
+
+/* ===================== */
+/* DIVISIONES VISUALES – MODAL CAMPUS */
+/* ===================== */
+
+/* Separador fuerte para CAMPUS */
+.modal-row.campus-row,
+.modal-campus-title {
+  margin-top: 18px;
+  padding-top: 12px;
+  border-top: 2px solid #e0e6f2;
+  font-weight: 700;
+  color: #0a2a66;
+}
+
+/* Separador suave entre asignaturas */
+.modal-row.asignatura-row {
+  margin-top: 10px;
+  padding-top: 6px;
+  border-top: 1px dashed #d0d7e5;
+}
+
+/* Espaciado general para que no se pegue */
+.modal-list > * {
+  margin-bottom: 6px;
+}
+
+/* DARK MODE */
+body.dark .modal-row.campus-row,
+body.dark .modal-campus-title {
+  border-top: 2px solid #444;
+}
+
+body.dark .modal-row.asignatura-row {
+  border-top: 1px dashed #555;
+}
+
+/* ===================== */
+/* COLORES POR DEMANDA */
+/* ===================== */
+
+.demanda-alta {
+  color: #c0392b; /* rojo */
+  font-weight: 700;
+}
+
+.demanda-media {
+  color: #d35400; /* naranja */
+  font-weight: 600;
+}
+
+.demanda-baja {
+  color: #1e8449; /* verde */
+  font-weight: 600;
+}
+
+/* ===================== */
+/* RESPONSIVE MOBILE */
+/* ===================== */
+
+@media (max-width: 768px) {
+
+  .dashboard-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .container-wide {
+    padding: 18px;
+  }
+
+  .modal {
+    width: 95%;
+    max-height: 90vh;
+    overflow-y: auto;
+  }
+
+  .modal-table th,
+  .modal-table td {
+    font-size: 14px;
+    padding: 8px;
+  }
+
+  .modal-block-title {
+    font-size: 15px;
+  }
+
+  .modal-block-sub {
+    font-size: 13px;
+  }
+
+}
+
+/* ===================== */
+/* ANIMACIONES SUAVES */
+/* ===================== */
+
+.modal {
+  animation: modalIn 0.25s ease-out;
+}
+
+.modal-block {
+  animation: fadeUpSoft 0.25s ease;
+}
+
+@keyframes modalIn {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes fadeUpSoft {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ===================== */
+/* CARD ANCHA – CLASES */
+/* ===================== */
+
+.dashboard-card-wide {
+  grid-column: 1 / -1;
+  text-align: left;
+}
+
+.tabla-clases {
+  margin-top: 15px;
+}
+
+.clase-block {
+  margin-bottom: 18px;
+  border-top: 1px solid #e0e0e0;
+  padding-top: 12px;
+}
+
+.clase-header {
+  display: flex;
+  justify-content: space-between;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+
+.horarios-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 6px;
+}
+
+.horarios-table th,
+.horarios-table td {
+  padding: 6px 8px;
+  font-size: 14px;
+}
+
+.horarios-table th {
+  text-align: left;
+  color: #555;
+}
+
+.horarios-table tr:not(:last-child) {
+  border-bottom: 1px dashed #ddd;
+}
+
+/* ===================== */
+    /* SIDEBAR COLAPSABLE */
+    /* ===================== */
+    .admin-layout {
+      display: flex;
+      min-height: calc(100vh - 70px);
+    }
+
+    .admin-sidebar {
+      width: 250px;
+      background: #0a2a66;
+      color: white;
+      padding: 18px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      transition: width 0.3s ease;
+    }
+
+    .admin-sidebar.collapsed {
+      width: 70px;
+    }
+
+    .admin-sidebar .tab {
+      background: transparent;
+      color: #dce3ff;
+      text-align: left;
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-weight: 600;
+      white-space: nowrap;
+      overflow: hidden;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    .admin-sidebar .tab:hover {
+      background: rgba(255,255,255,0.12);
+    }
+
+    .admin-sidebar .tab.active {
+      background: white;
+      color: #0a2a66;
+    }
+
+    .admin-sidebar hr {
+      border: none;
+      border-top: 1px solid rgba(255,255,255,0.2);
+      margin: 10px 0;
+    }
+
+    /* BOTÓN COLAPSAR */
+    .collapse-btn {
+      background: rgba(255,255,255,0.15);
+      border: none;
+      color: white;
+      padding: 8px;
+      border-radius: 10px;
+      cursor: pointer;
+      margin-bottom: 10px;
+    }
+
+    .admin-sidebar.collapsed .tab span {
+      display: none;
+    }
+
+    /* CONTENIDO */
+    .admin-content {
+      flex: 1;
+      padding: 30px;
+      background: #f4f6f8;
+      animation: fadeSlide 0.3s ease;
+    }
+
+    /* ===================== */
+    /* ANIMACIÓN PANEL */
+    /* ===================== */
+    .tab-content {
+      display: none;
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+
+    .tab-content.active {
+      display: block;
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @keyframes fadeSlide {
+      from {
+        opacity: 0;
+        transform: translateY(12px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* ===================== */
+    /* RESPONSIVE */
+    /* ===================== */
+    @media (max-width: 900px) {
+      .admin-layout {
+        flex-direction: column;
+      }
+
+      .admin-sidebar {
+        width: 100%;
+        flex-direction: row;
+        flex-wrap: wrap;
+      }
+
+      .admin-sidebar.collapsed {
+        width: 100%;
+      }
+
+      .collapse-btn {
+        width: 100%;
+      }
+    }
+
+/* ===================== */
+/* POPUP REEMPLAZO ALERT */
+/* ===================== */
+.popup-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,.45);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+}
+
+.popup-overlay.show {
+  display: flex;
+}
+
+.popup {
+  background: #fff;
+  padding: 24px;
+  border-radius: 14px;
+  width: 90%;
+  max-width: 380px;
+  text-align: center;
+  animation: popupIn .25s ease;
+}
+
+.popup-actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.popup-actions button {
+  flex: 1;
+}
+
+@keyframes popupIn {
+  from {
+    transform: scale(.9);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}

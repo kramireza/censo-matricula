@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Login Administrativo</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+<!-- ===================================================== -->
+<!-- CONTENIDO PRINCIPAL -->
+<!-- ===================================================== -->
+<main class="container" role="main">
+
+  <h2 style="margin-bottom:10px">Acceso Administrativo</h2>
+
+  <p style="text-align:center; font-size:14px; margin-bottom:25px">
+    Ingrese sus credenciales para acceder al panel de administración del censo.
+  </p>
+
+  <div class="formulario">
+
+    <label for="user">Usuario</label>
+    <input
+      id="user"
+      autocomplete="username"
+      placeholder="Ingrese su usuario"
+    >
+
+    <label for="pass">Contraseña</label>
+    <input
+      id="pass"
+      type="password"
+      autocomplete="current-password"
+      placeholder="Ingrese su contraseña"
+    >
+
+    <button id="login">
+      Entrar al panel
+    </button>
+
+  </div>
+
+</main>
+
+<!-- ===================================================== -->
+<!-- FOOTER -->
+<!-- ===================================================== -->
+<footer class="app-footer">
+  <span>© AEIA-VS</span>
+  <span class="dot">•</span>
+  <span>KR31</span>
+  <span class="dot">•</span>
+  <span>Todos los derechos reservados</span>
+</footer>
+
+<!-- ===================================================== -->
+<!-- SCRIPT -->
+<!-- ===================================================== -->
+<script src="js/admin-login.js"></script>
+
+<!-- MODAL GLOBAL -->
+<div id="popupOverlay" class="popup-overlay">
+  <div class="popup">
+    <h3 id="popupTitle">Mensaje</h3>
+    <p id="popupMessage"></p>
+
+    <div class="popup-actions">
+      <button id="popupCancel" class="btn-secondary">Cancelar</button>
+      <button id="popupOk">Aceptar</button>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>

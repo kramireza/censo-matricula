@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Asignaturas</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+<!-- ===================================================== -->
+<!-- CONTENIDO PRINCIPAL -->
+<!-- ===================================================== -->
+<main class="container" role="main">
+
+  <h2>Asignaturas a matricular</h2>
+
+  <p style="text-align:center; font-size:14px; margin-bottom:25px">
+    Seleccione hasta <strong>6 asignaturas</strong>, indicando modalidad y horario.
+    <br>
+    Puede editar sus selecciones antes de enviar el censo.
+  </p>
+
+  <!-- FORMULARIOS DINÁMICOS -->
+  <section id="formularios"></section>
+
+  <!-- ACCIONES -->
+  <div style="margin-top: 20px">
+
+    <button id="btnAgregar">
+      ➕ Añadir otra asignatura
+    </button>
+
+    <button id="btnEnviar" style="margin-top: 12px">
+      📨 Enviar Censo
+    </button>
+
+  </div>
+
+  <!-- MENSAJES -->
+  <div
+    id="mensaje"
+    class="mensaje"
+    role="alert"
+    aria-live="assertive"
+    style="display:none"
+  ></div>
+
+</main>
+
+<!-- ===================================================== -->
+<!-- FOOTER -->
+<!-- ===================================================== -->
+<footer class="app-footer">
+  <span>© AEIA-VS</span>
+  <span class="dot">•</span>
+  <span>KR31</span>
+  <span class="dot">•</span>
+  <span>Todos los derechos reservados</span>
+</footer>
+
+<!-- ===================================================== -->
+<!-- SCRIPT -->
+<!-- ===================================================== -->
+<script src="js/censo.js"></script>
+
+<!-- MODAL GLOBAL -->
+<div id="popupOverlay" class="popup-overlay">
+  <div class="popup">
+    <h3 id="popupTitle">Mensaje</h3>
+    <p id="popupMessage"></p>
+
+    <div class="popup-actions">
+      <button id="popupCancel" class="btn-secondary">Cancelar</button>
+      <button id="popupOk">Aceptar</button>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>

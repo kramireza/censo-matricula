@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Monitor de Censo</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <link rel="stylesheet" href="css/styles.css">
+
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+<!-- ===================================================== -->
+<!-- HEADER MONITOR -->
+<!-- ===================================================== -->
+<header class="admin-header">
+  <div class="header-left">
+    <strong>Monitor del Censo</strong>
+    <small>Actualización en tiempo real</small>
+  </div>
+
+  <div class="header-right">
+    <button class="btn-secondary" onclick="window.location.href='index.html'">
+      ← Inicio
+    </button>
+  </div>
+</header>
+
+<!-- ===================================================== -->
+<!-- CONTENIDO PRINCIPAL -->
+<!-- ===================================================== -->
+<main class="container container-wide" role="main">
+
+  <h2 class="section-title">
+    📊 Monitoreo del Censo
+  </h2>
+
+  <p style="text-align:center; font-size:14px; margin-bottom:30px">
+    Este panel muestra el comportamiento del censo conforme se reciben nuevas respuestas.
+  </p>
+
+  <!-- ===================== -->
+  <!-- DASHBOARD GRID -->
+  <!-- ===================== -->
+  <section class="dashboard-grid">
+
+    <!-- KPI HEADER -->
+    <div class="card dashboard-header">
+      <h3>Resumen general</h3>
+    </div>
+
+    <!-- KPI 1 -->
+    <div class="card dashboard-card-1">
+      <h4>Estudiantes censados</h4>
+      <p class="big-number" id="kpiEstudiantes">0</p>
+    </div>
+
+    <!-- KPI 2 -->
+    <div class="card dashboard-card-2">
+      <h4>Solicitudes totales</h4>
+      <p class="big-number" id="kpiSolicitudes">0</p>
+    </div>
+
+    <!-- GRÁFICA 1 -->
+    <div class="card dashboard-card-3" id="cardAsignaturas">
+      <h4>📚 Asignaturas más demandadas</h4>
+      <canvas id="chartAsignaturas"></canvas>
+    </div>
+    
+    <!-- GRÁFICA 3 -->
+    <div class="card dashboard-card-5" id="cardHorarios">
+      <h4>⏰ Distribución por horario</h4>
+      <canvas id="chartHorarios"></canvas>
+    </div>
+
+    <!-- GRÁFICA 4 -->
+    <div class="card dashboard-card-6" id="cardTendencias">
+      <h4>📈 Tendencia por hora</h4>
+      <canvas id="chartTendencia"></canvas>
+    </div>
+
+    <!-- GRÁFICA 2 -->
+    <div class="card dashboard-card-4" id="cardCampus">
+      <h4>🏫 Distribución por campus</h4>
+      <canvas id="chartCampus"></canvas>
+    </div>
+
+    <!-- CARD FINAL -->
+    <div class="card dashboard-card-wide">
+      <h3>📚 Clases y horarios solicitados</h3>
+
+      <div id="tablaClasesHorarios" class="tabla-clases">
+      <em>Cargando datos…</em>
+    </div>
+  </div>
+
+  </section>
+
+</main>
+
+<!-- ===================================================== -->
+<!-- MODAL GLOBAL -->
+<!-- ===================================================== -->
+<div id="modalOverlay" class="modal-overlay" aria-hidden="true">
+
+  <div class="modal" role="dialog" aria-modal="true">
+
+    <!-- HEADER -->
+    <div class="modal-header">
+      <h3 id="modalTitle">Detalle</h3>
+      <button class="modal-close" id="modalClose" aria-label="Cerrar">
+        ✕
+      </button>
+    </div>
+
+    <!-- BODY -->
+    <div class="modal-body" id="modalBody">
+      <!-- contenido dinámico -->
+    </div>
+
+  </div>
+</div>
+
+
+<!-- ===================================================== -->
+<!-- FOOTER -->
+<!-- ===================================================== -->
+<footer class="app-footer">
+  <span>© AEIA-VS</span>
+  <span class="dot">•</span>
+  <span>KR31</span>
+  <span class="dot">•</span>
+  <span>Todos los derechos reservados</span>
+</footer>
+
+<!-- ===================================================== -->
+<!-- SCRIPT -->
+<!-- ===================================================== -->
+<script src="js/admin-monitor.js"></script>
+
+<!-- MODAL GLOBAL -->
+<div id="popupOverlay" class="popup-overlay">
+  <div class="popup">
+    <h3 id="popupTitle">Mensaje</h3>
+    <p id="popupMessage"></p>
+
+    <div class="popup-actions">
+      <button id="popupCancel" class="btn-secondary">Cancelar</button>
+      <button id="popupOk">Aceptar</button>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>

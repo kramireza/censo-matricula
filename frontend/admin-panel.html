@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Panel Administrativo</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+<!-- ===================================================== -->
+<!-- HEADER -->
+<!-- ===================================================== -->
+<header class="admin-header">
+  <div class="header-left">
+    <strong>Panel Administrativo</strong><br>
+    <small id="adminInfo"></small>
+  </div>
+
+  <div class="header-center censo-estado">
+    <strong>Censo:</strong>
+    <span id="estadoCensoBadge" class="badge"></span>
+  </div>
+
+  <div class="header-right">
+    <button id="logout" class="btn-secondary">Salir</button>
+  </div>
+</header>
+
+<!-- ===================================================== -->
+<!-- LAYOUT -->
+<!-- ===================================================== -->
+<div class="admin-layout">
+
+  <!-- ===================== -->
+  <!-- SIDEBAR -->
+  <!-- ===================== -->
+  <aside class="admin-sidebar" id="sidebar">
+
+    <button class="collapse-btn" onclick="toggleSidebar()">☰</button>
+
+    <button class="tab active" data-tab="dashboard">
+      📊 <span>Dashboard</span>
+    </button>
+
+    <button class="tab" data-tab="resultados">
+      📄 <span>Resultados</span>
+    </button>
+
+    <button class="tab" data-tab="exportar">
+      📥 <span>Exportar</span>
+    </button>
+
+    <button class="tab" data-tab="config">
+      ⚙️ <span>Configuración</span>
+    </button>
+
+    <hr>
+
+    <button class="tab superadmin-only" data-tab="admins">
+      👤 <span>Administradores</span>
+    </button>
+
+    <button class="tab superadmin-only" data-tab="seguridad">
+      🔒 <span>Seguridad</span>
+    </button>
+
+    <button class="tab superadmin-only" data-tab="archivo">
+      🗂️ <span>Archivo</span>
+    </button>
+
+    <button class="tab superadmin-only" data-tab="estudiantes">
+      🎓 <span>Estudiantes</span>
+    </button>
+
+  </aside>
+
+  <!-- ===================== -->
+  <!-- CONTENIDO -->
+  <!-- ===================== -->
+  <main class="admin-content" role="main">
+
+    <!-- DASHBOARD -->
+    <section id="dashboard" class="tab-content active">
+      <h3 class="section-title">Resumen general</h3>
+
+      <section class="cards">
+        <div class="card">
+          <h4>Total estudiantes</h4>
+          <p class="big-number" id="kpiUsuarios">0</p>
+        </div>
+
+        <div class="card">
+          <h4>Clases solicitadas</h4>
+          <p class="big-number" id="kpiClases">0</p>
+        </div>
+
+        <div class="card">
+          <h4>Estado del censo</h4>
+          <p class="big-number" id="kpiEstado">—</p>
+        </div>
+      </section>
+    </section>
+
+    <!-- RESULTADOS -->
+    <section id="resultados" class="tab-content">
+      <h3 class="section-title">Resultados por asignatura</h3>
+      <table class="tabla">
+        <thead>
+          <tr>
+            <th>Asignatura</th>
+          </tr>
+        </thead>
+        <tbody id="tablaResultados"></tbody>
+      </table>
+    </section>
+
+    <!-- EXPORTAR -->
+    <section id="exportar" class="tab-content">
+      <h3 class="section-title">Exportación</h3>
+      <button id="exportarTodo">Descargar Excel General</button>
+    </section>
+
+    <!-- CONFIG -->
+    <section id="config" class="tab-content">
+      <h3 class="section-title">Control del Censo</h3>
+      <p>Estado actual: <strong id="estadoActualTexto"></strong></p>
+
+      <div id="configCerrar" class="formulario" style="display:none">
+        <label>Fecha y hora de cierre</label>
+        <input type="datetime-local" id="cierreAuto">
+        <button id="btnCerrarCenso">Cerrar censo</button>
+      </div>
+
+      <div id="configAbrir" class="formulario" style="display:none">
+        <button id="btnAbrirCenso">Abrir nuevo censo</button>
+      </div>
+    </section>
+
+    <!-- ADMINISTRADORES -->
+    <section id="admins" class="tab-content superadmin-only">
+      <h3 class="section-title">Administradores</h3>
+
+      <div class="formulario">
+        <label>Usuario</label>
+        <input id="nuevoUser">
+
+        <label>Contraseña</label>
+        <input id="nuevoPass" type="password">
+
+        <label>Rol</label>
+        <select id="nuevoRol">
+          <option value="admin">Administrador</option>
+          <option value="monitor">Monitor</option>
+        </select>
+
+        <button id="crearAdmin">Crear administrador</button>
+      </div>
+
+      <table class="tabla">
+        <thead>
+          <tr>
+            <th>Usuario</th>
+            <th>Rol</th>
+            <th>Acciones</th>
+          </tr>
+        </thead>
+        <tbody id="tablaAdmins"></tbody>
+      </table>
+
+      <div id="mensajeAdmin" class="mensaje"></div>
+    </section>
+
+    <!-- SEGURIDAD -->
+    <section id="seguridad" class="tab-content superadmin-only">
+      <h3 class="section-title">Seguridad</h3>
+
+      <div class="formulario">
+        <label>Contraseña actual</label>
+        <input id="passActual" type="password">
+
+        <label>Nueva contraseña</label>
+        <input id="passNueva" type="password">
+
+        <label>Confirmar contraseña</label>
+        <input id="passConfirmar" type="password">
+
+        <button id="btnCambiarPass">Cambiar contraseña</button>
+      </div>
+
+      <div id="mensajePass" class="mensaje"></div>
+    </section>
+
+    <!-- ARCHIVO -->
+    <section id="archivo" class="tab-content superadmin-only">
+      <h3 class="section-title">Archivo de Censos</h3>
+      <table class="tabla">
+        <thead>
+          <tr>
+            <th>Nombre</th>
+            <th>Inicio</th>
+            <th>Fin</th>
+            <th>Exportar</th>
+            <th>Eliminar</th>
+          </tr>
+        </thead>
+        <tbody id="tablaArchivo"></tbody>
+      </table>
+    </section>
+
+    <!-- ESTUDIANTES -->
+    <section id="estudiantes" class="tab-content superadmin-only">
+      <h3 class="section-title">Estudiantes</h3>
+
+      <input type="file" id="archivoEstudiantes" accept=".xlsx">
+      <button id="btnImportarEstudiantes">Importar Excel</button>
+
+      <table class="tabla">
+        <thead>
+          <tr>
+            <th>Cuenta</th>
+            <th>Nombre</th>
+            <th>Campus</th>
+          </tr>
+        </thead>
+        <tbody id="tablaEstudiantes"></tbody>
+      </table>
+    </section>
+
+  </main>
+</div>
+
+<!-- FOOTER -->
+<footer class="app-footer">
+  © AEIA-VS • KR31 • Todos los derechos reservados
+</footer>
+
+<!-- SCRIPT -->
+<script>
+  function toggleSidebar() {
+    document.getElementById('sidebar').classList.toggle('collapsed');
+  }
+</script>
+
+<script src="js/admin-panel.js"></script>
+
+<!-- MODAL GLOBAL -->
+<div id="popupOverlay" class="popup-overlay">
+  <div class="popup">
+    <h3 id="popupTitle">Mensaje</h3>
+    <p id="popupMessage"></p>
+
+    <div class="popup-actions">
+      <button id="popupCancel" class="btn-secondary">Cancelar</button>
+      <button id="popupOk">Aceptar</button>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>
